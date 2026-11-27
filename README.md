@@ -55,18 +55,29 @@ app/src/main/java/com/habitra/app/
 
 ---
 
-## Menjalankan Proyek Secara Lokal
+## Setup Setelah Clone di Device Baru
 
-Pastikan Android SDK Platform 35, Build Tools 35.0.0, dan JDK 21 sudah terpasang di mesin lokal, lalu arahkan `local.properties` ke lokasi SDK milikmu (`sdk.dir=/path/to/Android/Sdk`).
+File konfigurasi lokal seperti `local.properties`, folder cache `.gradle/`, dan hasil build tidak ikut disimpan di repositori. Setelah melakukan clone di komputer baru, Gradle Wrapper (`gradlew`) akan otomatis mengunduh Gradle `8.11.1` beserta seluruh dependensi di `gradle/libs.versions.toml` saat build pertama dijalankan.
 
 ```bash
 git clone <url-repositori-ini>
 cd habitra
+```
+
+Pilih salah satu alur sesuai editor yang kamu pakai:
+
+**Pakai Android Studio:** Buka folder `habitra` lewat menu *Open*. Android Studio akan membuatkan `local.properties` otomatis dan menawarkan unduhan Android SDK Platform `35` jika belum terpasang di mesin tersebut.
+
+**Pakai VS Code, Antigravity, atau Terminal:** Pastikan JDK `21` dan Android SDK (`platforms;android-35`, `build-tools;35.0.0`, serta `platform-tools`) sudah terpasang. Setelah itu, set `ANDROID_HOME` di environment sistem atau buat file `local.properties` di root proyek:
+
+```properties
+sdk.dir=/path/ke/Android/Sdk
+```
+
+Untuk verifikasi awal, jalankan kompilasi debug dari terminal:
+
+```bash
 ./gradlew assembleDebug
 ```
 
-Hasil kompilasi APK debug akan tersimpan di `app/build/outputs/apk/debug/app-debug.apk`. Untuk memasangnya langsung ke emulator atau ponsel yang terhubung via ADB:
-
-```bash
-./gradlew installDebug
-```
+Hasil kompilasi tersimpan di `app/build/outputs/apk/debug/app-debug.apk`. Jika ingin langsung memasangnya ke emulator atau ponsel yang terhubung lewat ADB, jalankan `./gradlew installDebug`.
