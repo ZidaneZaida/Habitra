@@ -25,10 +25,4 @@ interface IdentityDao {
      */
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertIdentity(identity: IdentityEntity)
-
-    /**
-     * Increments the vote counter for a specific identity.
-     */
-    @Query("UPDATE identities SET totalVotes = totalVotes + :voteIncrement WHERE id = :id")
-    suspend fun incrementVotes(id: String, voteIncrement: Int = 1)
 }

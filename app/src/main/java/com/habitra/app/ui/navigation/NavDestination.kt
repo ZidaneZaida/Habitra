@@ -17,7 +17,7 @@ sealed interface NavDestination {
     data object Settings : NavDestination
 
     @Serializable
-    data object AddHabit : NavDestination
+    data class AddHabit(val habitId: String? = null) : NavDestination
 
     @Serializable
     data class Detail(val habitId: String) : NavDestination

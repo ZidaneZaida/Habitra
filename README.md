@@ -21,14 +21,16 @@ Daripada menumpuk daftar tugas panjang dari pagi sampai malam, Habitra membagi k
 
 ## Status Proyek Saat Ini
 
-Repositori ini baru melewati tahap inisialisasi awal dan verifikasi kompilasi. Fondasi arsitektur sudah berdiri dan bisa dikompilasi menjadi APK debug, sedangkan alur interaksi lengkap antar layar masih dalam tahap pengerjaan.
+Sprint frontend MVP v1.0 sudah berjalan: enam layar utama terhubung ke Room lewat ViewModel dan `HabitRepository`, tanpa framework DI.
 
 Yang sudah ada di kode:
-- Skema database Room (`HabitraDatabase`, entity & DAO untuk `Habit`, `HabitLog`, dan `Identity`) dengan *prepopulated data*.
-- Model domain serta kalkulator skor EMA di `HabitStrengthCalculator` dan validasi input di `HabitValidator` (batas nama maksimal 60 karakter, minimal 1 hari aktif, serta aturan `Target Ideal >= Target Mini > 0`).
-- Sistem desain Material 3 dark-first (`Color.kt`, `Theme.kt`, `Type.kt`), komponen `HabitraTooltip`, navigasi bawah, dan kerangka awal untuk `TodayScreen`, `DashboardScreen`, serta `SettingsScreen`.
+- Skema database Room v3: `Habit`, `HabitLog` (dengan `identityIdSnapshot`), `Identity`, dan `AppSettings` satu baris, lengkap dengan `Migration` 1→2 dan 2→3.
+- `HabitRepository` sebagai satu pintu tulis/baca, dengan `withTransaction` untuk perubahan counter dan level completion.
+- `EffectiveDateProvider` (custom day reset, default 03:00) dan `HabitStrengthCalculator` (EMA, current streak, best streak) yang diuji lewat unit test JVM.
+- Layar: Hari Ini (kartu binary & counter, blok rutinitas yang bisa dilipat, empty state), Tambah/Edit Habit (validasi inline), Dashboard (overview, identity scorecard, heatmap 90 hari, habit strength, pattern analytics), Detail Kebiasaan (streak, distribusi, kalender bulanan), dan Pengaturan (day reset, reminder switch, arsip).
+- Navigasi type-safe `NavHost`; bottom bar hanya muncul di tiga tab utama.
 
-Yang menyusul berikutnya: layar tambah/edit kebiasaan, detail statistik per kebiasaan, pengingat lokal via WorkManager, logika *custom day reset*, serta ekspor/impor cadangan JSON.
+Yang menyusul berikutnya: pengingat lokal via WorkManager, ekspor/impor cadangan JSON, layar kelola identitas, dan heatmap 365 hari (v1.1).
 
 ---
 

@@ -26,6 +26,31 @@ interface HabitLogDao {
     fun getLogsForHabit(habitId: String): Flow<List<HabitLogEntity>>
 
     /**
+     * Observes logs within an inclusive date range. Used by the dashboard heatmap so the
+     * full history table is never loaded (PRD §6.5 E).
+     */
+    @Query("SELECT * FROM habit_logs WHERE effectiveDate BETWEEN :startDate AND :endDate ORDER BY effectiveDate ASC")
+    fun getLogsBetween(startDate: String, endDate: String): Flow<List<HabitLogEntity>>
+
+    /**
+     * Loads all logs once, for offline strength and streak recalculation.
+     */
+    @Query("SELECT * FROM habit_logs ORDER BY effectiveDate ASC")
+    suspend fun getAllLogsOnce(): List<HabitLogEntity>
+
+    /**
+     * Loads a single habit's logs once, for the habit detail screen.
+     */
+    @Query("SELECT * FROM habit_logs WHERE habitId = :habitId ORDER BY effectiveDate ASC")
+    suspend fun getLogsForHabitOnce(habitId: String): List<HabitLogEntity>
+
+    /**
+     * Retrieves the single completion record for a habit on a given effective date.
+     */
+    @Query("SELECT * FROM habit_logs WHERE habitId = :habitId AND effectiveDate = :date LIMIT 1")
+    suspend fun getLogForDate(habitId: String, date: String): HabitLogEntity?
+
+    /**
      * Inserts or updates a daily completion log.
      */
     @Insert(onConflict = OnConflictStrategy.REPLACE)

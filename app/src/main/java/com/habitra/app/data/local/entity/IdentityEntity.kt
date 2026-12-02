@@ -17,23 +17,28 @@ data class IdentityEntity(
 ) {
     /**
      * Converts Database entity to Domain model.
+     *
+     * The legacy `totalVotes` column is intentionally ignored; votes are derived from
+     * completion logs instead of being cached here (PRD §6.8).
      */
     fun toDomain(): Identity = Identity(
         id = id,
         name = name,
-        colorHex = colorHex,
-        totalVotes = totalVotes
+        colorHex = colorHex
     )
 
     companion object {
         /**
          * Creates Database entity from Domain model.
+         *
+         * `totalVotes` is written as 0 because votes are derived from completion logs;
+         * the column is kept only so the existing schema stays migratable.
          */
         fun fromDomain(identity: Identity): IdentityEntity = IdentityEntity(
             id = identity.id,
             name = identity.name,
             colorHex = identity.colorHex,
-            totalVotes = identity.totalVotes
+            totalVotes = 0
         )
     }
 }

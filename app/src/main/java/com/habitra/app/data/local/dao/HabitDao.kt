@@ -21,6 +21,18 @@ interface HabitDao {
     fun getActiveHabits(): Flow<List<HabitEntity>>
 
     /**
+     * Observes all archived habits, for the Settings archive screen.
+     */
+    @Query("SELECT * FROM habits WHERE isArchived = 1 ORDER BY createdAtEpochMilli ASC")
+    fun getArchivedHabits(): Flow<List<HabitEntity>>
+
+    /**
+     * Soft-deletes or restores a habit without touching its completion history (HAB-04).
+     */
+    @Query("UPDATE habits SET isArchived = :archived WHERE id = :id")
+    suspend fun setArchived(id: String, archived: Boolean)
+
+    /**
      * Retrieves a single habit by ID.
      */
     @Query("SELECT * FROM habits WHERE id = :id LIMIT 1")

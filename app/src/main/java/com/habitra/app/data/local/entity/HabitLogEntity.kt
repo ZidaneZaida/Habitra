@@ -33,7 +33,12 @@ data class HabitLogEntity(
     val effectiveDate: String,
     val completionLevel: String,
     val counterValue: Int,
-    val loggedAtEpochMilli: Long
+    val loggedAtEpochMilli: Long,
+    /**
+     * Identity attributed at the moment of completion. Snapshotting keeps historical
+     * identity votes correct even if the habit is later reassigned to another identity.
+     */
+    val identityIdSnapshot: String? = null
 ) {
     /**
      * Converts Database entity to Domain model.
@@ -50,14 +55,18 @@ data class HabitLogEntity(
     companion object {
         /**
          * Creates Database entity from Domain model.
+         *
+         * @param log Domain log to convert.
+         * @param identityIdSnapshot Identity that earned the vote for this completion.
          */
-        fun fromDomain(log: HabitLog): HabitLogEntity = HabitLogEntity(
+        fun fromDomain(log: HabitLog, identityIdSnapshot: String? = null): HabitLogEntity = HabitLogEntity(
             id = log.id,
             habitId = log.habitId,
             effectiveDate = log.effectiveDate,
             completionLevel = log.completionLevel.name,
             counterValue = log.counterValue,
-            loggedAtEpochMilli = log.loggedAtEpochMilli
+            loggedAtEpochMilli = log.loggedAtEpochMilli,
+            identityIdSnapshot = identityIdSnapshot
         )
     }
 }

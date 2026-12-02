@@ -46,3 +46,6 @@ captures/
 .DS_Store
 Thumbs.db
 *~
+
+# Dokumentasi lokal (tidak ikut di-commit)
+docs/
